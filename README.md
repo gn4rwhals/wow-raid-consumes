@@ -6,6 +6,9 @@ Static reference page for raid consumables.
 
 Hosted with GitHub Pages from the `main` branch. Edit `index.html`, commit, and push to update the site.
 
+## Reference data
+`data/method/` holds per-spec consumable lists (item names and Wowhead links) taken from [Method's WoW Forever class guides](https://www.method.gg/wow-forever). A weekly GitHub Action refreshes them, so changes on Method show up as commits. Run `python scripts/scrape_method.py` to refresh locally.
+
 ## Credits
 - Wood texture: [Dark Wooden Planks](https://polyhaven.com/a/dark_wooden_planks) by Poly Haven (CC0).
 - Parchment texture: [Paper 003](https://ambientcg.com/view?id=Paper003) by ambientCG (CC0).

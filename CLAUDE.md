@@ -12,6 +12,9 @@ README: [README.md](README.md)
 - Theme: original fantasy tavern bounty board. Title is a hanging plank sign, class buttons are paper tags, `.board` frames `#chart`, cards are torn "Wanted" posters (parchment on `.card::after` with `clip-path` so the card's `drop-shadow` survives). Colors are `:root` tokens. Do not use Blizzard art, logos or fonts.
 - `.nojekyll`: serve files as-is (no Jekyll).
 - `.github/workflows/html-check.yml`: runs `npx htmlhint index.html` on push/PR to `main`.
+- `scripts/scrape_method.py`: stdlib-only scraper. Reads Method.gg's sitemap, fetches each WoW Forever spec's enchants-and-consumables page (2s apart), keeps the Consumables section, and writes Wowhead item links to `data/method/<spec>.md`. Stores item names/IDs only, never Method's prose (public repo). No timestamps, so files only change when Method does. Keeps the old file if a page fails or yields no items.
+- `data/method/`: reference snapshots to check card `DATA` against. Not used by the site.
+- `.github/workflows/method-snapshot.yml`: runs the scraper weekly (Mon 08:00 UTC) and on manual dispatch; commits to `main` only when snapshots change.
 
 ## How the page works
 - All content lives in the `DATA` object in the `<script>` block. One key per class (`warrior`, `paladin`, ...), each with `name`, `slots` (Flask, Elixirs, Food, Weapon, Potions), and `note`.
