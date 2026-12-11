@@ -20,6 +20,7 @@ README: [README.md](README.md)
 - All content lives in the `DATA` object in the `<script>` block. One key per class (`warrior`, `paladin`, ...), each with `name`, `slots` (Flask, Elixirs, Food, Weapon, Potions), and `note`.
 - To change consumables, edit `DATA`. Keep the same slot names; `render()` builds one card per slot.
 - `mode` select: `push` shows everything, `econ` swaps the Flask card for a farm note.
+- In `push` mode the Flask card gets class `mandatory` (flasks persist through death): "Mandatory" label, "Persists through death" line, wax seal. Only flasks are confirmed to persist; don't mark other slots without a source.
 - URL params `?class=<key>&mode=<push|econ>` are read on load and kept in sync, so links are shareable.
 
 ## Workflow

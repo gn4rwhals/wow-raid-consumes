@@ -238,7 +238,17 @@
       letter-spacing: 0.35em;
       color: var(--ink-muted);
     }
-    .card:first-child h2::after {
+    .card.mandatory h2::before { content: "Mandatory"; color: var(--oxblood); }
+    .card.mandatory ul::before {
+      content: "Persists through death";
+      display: block;
+      margin-bottom: 6px;
+      font-style: italic;
+      font-size: 0.9rem;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+    .card.mandatory h2::after {
       content: "\2726";
       position: absolute;
       top: -8px;
@@ -438,7 +448,8 @@
       const chart = document.getElementById("chart");
       chart.innerHTML = Object.entries(entry.slots).map(([slot, items]) => {
         const shown = econ && slot === "Flask" ? ["Optional on farm — keep elixirs + food"] : items;
-        return `<section class="card"><h2>${slot}</h2><ul>${shown.map(i => `<li>${i}</li>`).join("")}</ul></section>`;
+        const mandatory = !econ && slot === "Flask"; // flasks persist through death
+        return `<section class="card${mandatory ? " mandatory" : ""}"><h2>${slot}</h2><ul>${shown.map(i => `<li>${i}</li>`).join("")}</ul></section>`;
       }).join("");
       document.getElementById("note").textContent = entry.note;
     }
