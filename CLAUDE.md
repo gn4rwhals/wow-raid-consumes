@@ -4,6 +4,7 @@ Static reference page for WoW: Forever raid consumables, per class.
 
 Live: https://gn4rwhals.github.io/wow-raid-consumes/
 Repo: https://github.com/gn4rwhals/wow-raid-consumes (public)
+README: [README.md](README.md)
 
 ## Layout
 - `index.html`: the whole site. Inline CSS and JS, no build step, no dependencies.
