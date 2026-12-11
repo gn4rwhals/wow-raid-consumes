@@ -21,3 +21,4 @@ Method last updated: 1st Dec, 2026
 | Elixir of Minor Force | [247755](https://www.wowhead.com/forever/item=247755/elixir-of-minor-force) |
 | Sapper | [10646](https://www.wowhead.com/forever/item=10646/goblin-sapper-charge) |
 | Dark Bomb | [260817](https://www.wowhead.com/forever/item=260817/ez-thro-dark-bomb) |
+| Elixir of Fire Power | [spell 7845](https://www.wowhead.com/forever/spell=7845/elixir-of-fire-power) |

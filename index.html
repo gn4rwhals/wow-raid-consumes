@@ -312,66 +312,66 @@
       warrior: {
         name: "Warrior",
         slots: {
-          Flask: ["Flask of the Titans", "Natural flask (+30 Stam + secondary)"],
-          Elixirs: ["Elixir of the Grizzly", "Elixir of the Mongoose", "Distilled Firewater", "Elixir of the Phalanx (tank)"],
-          Food: ["Steaming Stag Steak", "Savory Turtle Stew (tank)", "Dragonbreath Chili"],
-          Weapon: ["Sharpening / Weightstone (stacks w/ Windfury)"],
-          Potions: ["Major Frenzy Potion", "Greater Stoneshield Potion (tank)", "Major Healing Potion"]
+          Flask: ["Flask of Natural Precision"],
+          Elixirs: ["Elixir of the Grizzly", "Elixir of the Mongoose", "Distilled Firewater", "Elixir of the Phalanx (Prot)"],
+          Food: ["Mightfish Steak (Arms/Fury)", "Savory Turtle Stew (Prot)", "Dragonbreath Chili"],
+          Weapon: ["Dense Sharpening Stone / Dense Weightstone (stacks w/ Windfury)"],
+          Potions: ["Mighty Rage Potion (Arms/Fury)", "Greater Stoneshield Potion (Prot)", "Major Healing Potion"]
         },
         note: "Int/Spirit/Stam elixirs conflict with matching class buffs; only the highest bonus per stat counts."
       },
       paladin: {
         name: "Paladin",
         slots: {
-          Flask: ["Flask of Supreme Power (Ret)", "Flask of Distilled Wisdom (Holy)", "Flask of the Titans (Prot)"],
-          Elixirs: ["Elixir of Holy Power", "Greater Arcane Elixir", "Elixir of the Grizzly (Ret)", "Greater Cleric's / Mageblood (Holy)"],
-          Food: ["Steaming Stag Steak (Ret)", "Savory Turtle Stew (Prot)", "Dragonbreath Chili"],
-          Weapon: ["Shadow / Frost Oil (MH/2H, scales w/ SP)", "Sharpening Stone (physical)"],
-          Potions: ["Major Frenzy / Spellblasting (Ret)", "Major Mana / Mender's (Holy)", "Greater Stoneshield (Prot)"]
+          Flask: ["Flask of Supreme Power (Ret/Prot)", "Flask of the Titans (Prot)", "Flask of Natural Precision (Ret/Prot raid flask)", "Flask of Distilled Wisdom (Holy)"],
+          Elixirs: ["Elixir of Holy Power + Greater Arcane Elixir (Ret/Prot)", "Elixir of the Grizzly / Mongoose (Ret/Prot)", "Elixir of the Phalanx (Prot)", "Juju Might (Ret/Prot)", "Greater Cleric's Elixir (Holy)"],
+          Food: ["Baked Salmon (Ret/Prot)", "Savory Turtle Stew (Prot)", "Dragonbreath Chili (Ret/Prot, eat last)", "Sunrise Omelette / Grand Lobster Banquet (Holy)", "Sage's Tea (Holy)"],
+          Weapon: ["Brilliant Wizard Oil (Ret/Holy, Prot AoE)", "Frost / Shadow Oil (Prot single target)"],
+          Potions: ["Major Spellblasting Potion (Ret/Prot)", "Major Frenzy Potion (Ret melee)", "Greater Stoneshield Potion (Prot)", "Major Mana / Mender's Potion (Holy)", "Free Action Potion"]
         },
         note: "Elixir of Holy Power stacks with Greater Arcane Elixir. Oils only go on MH or 2H."
       },
       hunter: {
         name: "Hunter",
         slots: {
-          Flask: ["Flask of the Titans", "Natural flask (+30 Stam + secondary)"],
-          Elixirs: ["Elixir of the Mongoose", "Elixir of the Grizzly (melee weave)", "Greater Mageblood Elixir"],
-          Food: ["Swift Strike Steak", "Grilled Squid"],
+          Flask: ["Flask of Natural Aggression", "Flask of Natural Accuracy (BM/MM alt)", "Flask of Natural Precision (SV alt)"],
+          Elixirs: ["Elixir of Cunning", "Elixir of the Mongoose", "Elixir of the Grizzly (melee weave)", "Greater Mageblood Elixir"],
+          Food: ["Poached Sunscale Salmon", "Mightfish Steak (alt)"],
           Weapon: ["Sharpening / Weightstone (melee weapon)"],
-          Potions: ["Major Frenzy Potion", "Major Mana Potion"]
+          Potions: ["Major Frenzy Potion", "Potion of Beast Slaying (alt)", "Major Mana Potion"]
         },
         note: "Runes share a separate 2m cooldown from combat potions."
       },
       rogue: {
         name: "Rogue",
         slots: {
-          Flask: ["Flask of the Titans", "Natural flask (+30 Stam + secondary)"],
+          Flask: ["Flask of Natural Accuracy"],
           Elixirs: ["Elixir of the Mongoose", "Elixir of the Grizzly", "Distilled Firewater"],
-          Food: ["Swift Strike Steak", "Grilled Squid", "Dragonbreath Chili"],
-          Weapon: ["Sharpening / Weightstone (stacks w/ imbues & Windfury)"],
-          Potions: ["Major Frenzy Potion", "Thistle Tea (separate 2m rune CD)"]
+          Food: ["Grilled Squid", "Dragonbreath Chili"],
+          Weapon: ["Deadly + Instant Poison", "Elemental Sharpening Stone (on top of poisons)"],
+          Potions: ["Major Frenzy Potion", "Major Healing Potion", "Thistle Tea", "Heavy Runecloth Bandage"]
         },
         note: "Thistle Tea shares the 2m rune/healthstone CD rather than your combat potion CD."
       },
       priest: {
         name: "Priest",
         slots: {
-          Flask: ["Flask of Distilled Wisdom (Heal)", "Flask of Supreme Power (Shadow)"],
-          Elixirs: ["Greater Cleric's Elixir", "Greater Mageblood Elixir", "Elixir of Shadow Power + Greater Arcane (Shadow)"],
-          Food: ["Spell/healing or spirit Well Fed"],
-          Weapon: ["Wizard Oil (MH/2H)"],
-          Potions: ["Major Mana Potion", "Major Mender's (Heal)", "Major Spellblasting (Shadow)"]
+          Flask: ["Flask of Distilled Wisdom (Holy)", "Flask of Natural Swiftness (Holy, Hyjal / Barrow Deeps)", "Flask of Chromatic Resistance (Holy, fire resist)", "Flask of Supreme Power (Shadow)"],
+          Elixirs: ["Mageblood Elixir + Elixir of the Sages (Holy)", "Elixir of Shadow Power + Greater Arcane Elixir (Shadow)", "Greater Mageblood Elixir / Elixir of the Mongoose (Shadow)", "Cerebral Cortex Compound (Shadow)"],
+          Food: ["Nightfin Soup / Runn Tum Tuber Surprise (Holy)", "Baked Salmon / Lobster Stew (Shadow)"],
+          Weapon: ["Brilliant Mana Oil (Holy)", "Wizard Oil (Shadow)"],
+          Potions: ["Major Mana Potion", "Major Spellblasting Potion (Shadow)", "Greater Fire / Nature / Shadow Protection Potion", "Dark Rune / Demonic Rune"]
         },
-        note: "Elixir of Shadow Power stacks with Greater Arcane Elixir."
+        note: "Elixir of Shadow Power stacks with Greater Arcane Elixir. Greater Protection Potions last only 2 min in Forever."
       },
       shaman: {
         name: "Shaman",
         slots: {
-          Flask: ["Flask of Distilled Wisdom (Resto)", "Flask of Supreme Power (Ele)", "Flask of the Titans (Enh)"],
-          Elixirs: ["Elixir of Nature Power + Greater Arcane", "Elixir of the Grizzly / Mongoose (Enh)", "Greater Cleric's / Mageblood (Resto)"],
-          Food: ["Steaming Stag Steak / Swift Strike (Enh)", "Dragonbreath Chili"],
-          Weapon: ["Shadow / Frost Oil (Enh MH/2H)", "Wizard Oil (Ele/Resto)"],
-          Potions: ["Major Mana Potion", "Major Spellblasting / Frenzy / Mender's"]
+          Flask: ["Flask of Supreme Power (Ele/Enh)", "Flask of Distilled Wisdom (Resto)"],
+          Elixirs: ["Elixir of Nature Power + Greater Arcane Elixir (Ele)", "Elixir of the Owl + Greater Mageblood (Ele/Resto)", "Greater Cleric's Elixir + Elixir of the Sages (Resto)", "Elixir of the Grizzly / Mongoose (Enh)", "Elixir of Greater Strength / Ferocity (Enh)"],
+          Food: ["Nightfin Soup (Ele)", "Mightfish Steak (Enh)", "Sage's Tea (Resto)", "Dragonbreath Chili"],
+          Weapon: ["Brilliant Wizard Oil (Ele/Resto)", "Brilliant Mana Oil (Resto)", "Shadow / Frost Oil (Enh MH/2H)"],
+          Potions: ["Major Spellblasting Potion (Ele/Enh)", "Major Frenzy Potion (Enh)", "Major Mender's Potion (Resto)", "Major Mana Potion"]
         },
         note: "Weapon oils/stones stack with your own weapon imbues."
       },
@@ -379,32 +379,32 @@
         name: "Mage",
         slots: {
           Flask: ["Flask of Supreme Power"],
-          Elixirs: ["Elixir of Fire / Frost Power", "Greater Arcane Elixir", "Elixir of the Owl"],
-          Food: ["Spell power Well Fed"],
-          Weapon: ["Wizard Oil (MH/2H)"],
-          Potions: ["Major Spellblasting Potion", "Major Mana Potion"]
+          Elixirs: ["Greater Arcane Elixir", "Greater Mageblood Elixir", "Elixir of the Sages", "Elixir of Greater Fortitude", "Elixir of Fire Power (Fire)"],
+          Food: ["Baked Salmon"],
+          Weapon: ["Brilliant Wizard Oil"],
+          Potions: ["Major Spellblasting Potion", "Major Mana Potion", "Mana Ruby", "Major Healing Potion"]
         },
-        note: "Elixir of the Owl conflicts with Arcane Intellect. Mana gems share the separate 2m rune CD."
+        note: "Elixirs stack in Forever, so use every one listed. Scrolls: Cat Familiar, Protection IV, and Imbue Precision / Greater Flame / Greater Frost by spec."
       },
       warlock: {
         name: "Warlock",
         slots: {
-          Flask: ["Flask of Supreme Power"],
-          Elixirs: ["Elixir of Shadow / Fire Power", "Greater Arcane Elixir", "Elixir of the Owl"],
-          Food: ["Spell power Well Fed"],
-          Weapon: ["Wizard Oil + Spellstone"],
-          Potions: ["Major Spellblasting Potion", "Major Mana Potion"]
+          Flask: ["Flask of Natural Aggression (Hyjal / Barrow Deeps)", "Flask of Supreme Power (other raids)"],
+          Elixirs: ["Elixir of Shadow Power", "Greater Arcane Elixir"],
+          Food: ["Baked Salmon / Lobster Stew"],
+          Weapon: ["Brilliant Wizard Oil + Spellstone"],
+          Potions: ["Major Spellblasting Potion", "Major Mana Potion", "Living Action Potion", "Major Rejuvenation Potion", "Demonic Rune (health to mana, off GCD)"]
         },
         note: "Spellstone counts as its own imbue, so it pairs with Wizard Oil."
       },
       druid: {
         name: "Druid",
         slots: {
-          Flask: ["Flask of the Titans (Feral)", "Flask of Supreme Power (Balance)", "Flask of Distilled Wisdom (Resto)"],
-          Elixirs: ["Elixir of the Mongoose / Grizzly (Feral)", "Elixir of the Phalanx (Bear)", "Elixir of Nature Power + Greater Arcane (Balance)"],
-          Food: ["Swift Strike / Steaming Stag (Cat)", "Savory Turtle Stew (Bear)", "Dragonbreath Chili"],
-          Weapon: ["Sharpening / Weightstone (Feral)", "Wizard Oil (Balance/Resto)"],
-          Potions: ["Major Frenzy / Stoneshield (Feral)", "Major Spellblasting / Mender's", "Major Mana Potion"]
+          Flask: ["Flask of Natural Aggression (Cat)", "Flask of the Titans (Bear, Cat alt)", "Flask of Supreme Power (Balance)", "Flask of Distilled Wisdom (Resto)", "Flask of Natural Swiftness (Resto raids)"],
+          Elixirs: ["Elixir of the Mongoose / Grizzly (Feral)", "Elixir of the Phalanx (Bear)", "Juju Might / Juju Power (Feral)", "Elixir of Nature Power + Greater Arcane Elixir (Balance)", "Elixir of the Owl + Greater Mageblood (Balance)", "Greater Cleric's Elixir + Elixir of the Sages (Resto)"],
+          Food: ["Steaming Stag Steak / Swiftstrike Steak (Cat)", "Savory Turtle Stew (Bear)", "Dragonbreath Chili (Feral)", "Baked Salmon (Balance)", "Sage's Tea (Resto)"],
+          Weapon: ["Dense Sharpening Stone / Weightstone (Feral)", "Brilliant Wizard Oil (Balance/Resto)"],
+          Potions: ["Mighty Rage / Major Frenzy Potion (Cat)", "Greater Stoneshield Potion (Bear)", "Thistle Tea (Cat)", "Major Spellblasting Potion (Balance)", "Major Mana / Mender's / Rejuvenation Potion (Resto)"]
         },
         note: "Sharpening stones and weightstones scale Feral attack damage."
       }

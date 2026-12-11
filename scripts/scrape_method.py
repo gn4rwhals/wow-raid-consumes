@@ -13,7 +13,9 @@ import urllib.request
 
 SITEMAP = "https://www.method.gg/sitemap.xml"
 PAGE_RE = re.compile(r"https://www\.method\.gg/wow-forever/class-guides/([a-z-]+)/enchants-and-consumables")
-ITEM_RE = re.compile(r'<a[^>]+href="(https://www\.wowhead\.com/forever/item=(\d+)[^"]*)"[^>]*>(.*?)</a>', re.S)
+ITEM_RE = re.compile(r'<a[^>]+href="(https://www\.wowhead\.com/forever/(item|spell)=(\d+)[^"]*)"[^>]*>(.*?)</a>', re.S)
+# Method sometimes links a consumable to its spell page; keep those, skip class buffs.
+SPELL_CONSUMABLE_RE = re.compile(r"Elixir|Flask|Potion|Oil|Stone|Juju|Rune", re.I)
 HEADING_RE = re.compile(r">\s*Consumables\s*<")
 UPDATED_RE = re.compile(r"Last Updated:\s*(\d{1,2}\w{2} \w{3}, \d{4})")
 USER_AGENT = "Mozilla/5.0 (compatible; consumes-snapshot/1.0)"
@@ -37,11 +39,14 @@ def consumables_section(page):
 
 def parse(page):
     items, seen = [], set()
-    for link, item_id, label in ITEM_RE.findall(consumables_section(page)):
+    for link, kind, num, label in ITEM_RE.findall(consumables_section(page)):
         name = html.unescape(re.sub(r"<[^>]+>", "", label)).strip()
-        if name and item_id not in seen:
-            seen.add(item_id)
-            items.append((name, item_id, link))
+        if kind == "spell" and not SPELL_CONSUMABLE_RE.search(name):
+            continue
+        key = f"{kind} {num}" if kind == "spell" else num
+        if name and key not in seen:
+            seen.add(key)
+            items.append((name, key, link))
     m = UPDATED_RE.search(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page)))
     return items, (m.group(1).strip() if m else "unknown")
 
