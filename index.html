@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WoW: Forever — Raid Consumables</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --panel: #171a21;
+      --border: #2a303c;
+      --text: #e6e9ef;
+      --muted: #9aa4b2;
+      --accent: #f0b429;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 980px;
+      margin-inline: auto;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    p.sub { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    button, select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.active { border-color: var(--accent); color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1rem; color: var(--accent); }
+    .card ul { margin: 0; padding-left: 18px; line-height: 1.5; font-size: 0.9rem; }
+    .note { margin-top: 16px; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>WoW: Forever — Raid Consumables</h1>
+  <p class="sub">1 flask (persists through death) · 1 elixir per unique stat · school + general spell power stack</p>
+
+  <div class="controls" id="classButtons"></div>
+  <div class="controls">
+    <select id="mode">
+      <option value="push">Full push</option>
+      <option value="econ">Economy</option>
+    </select>
+    <button id="copyLink" type="button">Copy link</button>
+    <span id="status" style="align-self:center;color:var(--muted);font-size:0.85rem;"></span>
+  </div>
+
+  <div class="grid" id="chart"></div>
+  <p class="note" id="note"></p>
+
+  <script>
+    const DATA = {
+      warrior: {
+        name: "Warrior",
+        slots: {
+          Flask: ["Flask of the Titans", "Natural flask (+30 Stam + secondary)"],
+          Elixirs: ["Elixir of the Grizzly", "Elixir of the Mongoose", "Distilled Firewater", "Elixir of the Phalanx (tank)"],
+          Food: ["Steaming Stag Steak", "Savory Turtle Stew (tank)", "Dragonbreath Chili"],
+          Weapon: ["Sharpening / Weightstone (stacks w/ Windfury)"],
+          Potions: ["Major Frenzy Potion", "Greater Stoneshield Potion (tank)", "Major Healing Potion"]
+        },
+        note: "Int/Spirit/Stam elixirs conflict with matching class buffs; only the highest bonus per stat counts."
+      },
+      paladin: {
+        name: "Paladin",
+        slots: {
+          Flask: ["Flask of Supreme Power (Ret)", "Flask of Distilled Wisdom (Holy)", "Flask of the Titans (Prot)"],
+          Elixirs: ["Elixir of Holy Power", "Greater Arcane Elixir", "Elixir of the Grizzly (Ret)", "Greater Cleric's / Mageblood (Holy)"],
+          Food: ["Steaming Stag Steak (Ret)", "Savory Turtle Stew (Prot)", "Dragonbreath Chili"],
+          Weapon: ["Shadow / Frost Oil (MH/2H, scales w/ SP)", "Sharpening Stone (physical)"],
+          Potions: ["Major Frenzy / Spellblasting (Ret)", "Major Mana / Mender's (Holy)", "Greater Stoneshield (Prot)"]
+        },
+        note: "Elixir of Holy Power stacks with Greater Arcane Elixir. Oils only go on MH or 2H."
+      },
+      hunter: {
+        name: "Hunter",
+        slots: {
+          Flask: ["Flask of the Titans", "Natural flask (+30 Stam + secondary)"],
+          Elixirs: ["Elixir of the Mongoose", "Elixir of the Grizzly (melee weave)", "Greater Mageblood Elixir"],
+          Food: ["Swift Strike Steak", "Grilled Squid"],
+          Weapon: ["Sharpening / Weightstone (melee weapon)"],
+          Potions: ["Major Frenzy Potion", "Major Mana Potion"]
+        },
+        note: "Runes share a separate 2m cooldown from combat potions."
+      },
+      rogue: {
+        name: "Rogue",
+        slots: {
+          Flask: ["Flask of the Titans", "Natural flask (+30 Stam + secondary)"],
+          Elixirs: ["Elixir of the Mongoose", "Elixir of the Grizzly", "Distilled Firewater"],
+          Food: ["Swift Strike Steak", "Grilled Squid", "Dragonbreath Chili"],
+          Weapon: ["Sharpening / Weightstone (stacks w/ imbues & Windfury)"],
+          Potions: ["Major Frenzy Potion", "Thistle Tea (separate 2m rune CD)"]
+        },
+        note: "Thistle Tea shares the 2m rune/healthstone CD rather than your combat potion CD."
+      },
+      priest: {
+        name: "Priest",
+        slots: {
+          Flask: ["Flask of Distilled Wisdom (Heal)", "Flask of Supreme Power (Shadow)"],
+          Elixirs: ["Greater Cleric's Elixir", "Greater Mageblood Elixir", "Elixir of Shadow Power + Greater Arcane (Shadow)"],
+          Food: ["Spell/healing or spirit Well Fed"],
+          Weapon: ["Wizard Oil (MH/2H)"],
+          Potions: ["Major Mana Potion", "Major Mender's (Heal)", "Major Spellblasting (Shadow)"]
+        },
+        note: "Elixir of Shadow Power stacks with Greater Arcane Elixir."
+      },
+      shaman: {
+        name: "Shaman",
+        slots: {
+          Flask: ["Flask of Distilled Wisdom (Resto)", "Flask of Supreme Power (Ele)", "Flask of the Titans (Enh)"],
+          Elixirs: ["Elixir of Nature Power + Greater Arcane", "Elixir of the Grizzly / Mongoose (Enh)", "Greater Cleric's / Mageblood (Resto)"],
+          Food: ["Steaming Stag Steak / Swift Strike (Enh)", "Dragonbreath Chili"],
+          Weapon: ["Shadow / Frost Oil (Enh MH/2H)", "Wizard Oil (Ele/Resto)"],
+          Potions: ["Major Mana Potion", "Major Spellblasting / Frenzy / Mender's"]
+        },
+        note: "Weapon oils/stones stack with your own weapon imbues."
+      },
+      mage: {
+        name: "Mage",
+        slots: {
+          Flask: ["Flask of Supreme Power"],
+          Elixirs: ["Elixir of Fire / Frost Power", "Greater Arcane Elixir", "Elixir of the Owl"],
+          Food: ["Spell power Well Fed"],
+          Weapon: ["Wizard Oil (MH/2H)"],
+          Potions: ["Major Spellblasting Potion", "Major Mana Potion"]
+        },
+        note: "Elixir of the Owl conflicts with Arcane Intellect. Mana gems share the separate 2m rune CD."
+      },
+      warlock: {
+        name: "Warlock",
+        slots: {
+          Flask: ["Flask of Supreme Power"],
+          Elixirs: ["Elixir of Shadow / Fire Power", "Greater Arcane Elixir", "Elixir of the Owl"],
+          Food: ["Spell power Well Fed"],
+          Weapon: ["Wizard Oil + Spellstone"],
+          Potions: ["Major Spellblasting Potion", "Major Mana Potion"]
+        },
+        note: "Spellstone counts as its own imbue, so it pairs with Wizard Oil."
+      },
+      druid: {
+        name: "Druid",
+        slots: {
+          Flask: ["Flask of the Titans (Feral)", "Flask of Supreme Power (Balance)", "Flask of Distilled Wisdom (Resto)"],
+          Elixirs: ["Elixir of the Mongoose / Grizzly (Feral)", "Elixir of the Phalanx (Bear)", "Elixir of Nature Power + Greater Arcane (Balance)"],
+          Food: ["Swift Strike / Steaming Stag (Cat)", "Savory Turtle Stew (Bear)", "Dragonbreath Chili"],
+          Weapon: ["Sharpening / Weightstone (Feral)", "Wizard Oil (Balance/Resto)"],
+          Potions: ["Major Frenzy / Stoneshield (Feral)", "Major Spellblasting / Mender's", "Major Mana Potion"]
+        },
+        note: "Sharpening stones and weightstones scale Feral attack damage."
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    let current = DATA[params.get("class")] ? params.get("class") : "warrior";
+    const modeEl = document.getElementById("mode");
+    if (params.get("mode") === "econ") modeEl.value = "econ";
+
+    const btnWrap = document.getElementById("classButtons");
+    Object.entries(DATA).forEach(([key, val]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = val.name;
+      b.dataset.key = key;
+      b.onclick = () => { current = key; render(); };
+      btnWrap.appendChild(b);
+    });
+
+    function syncUrl() {
+      const next = new URLSearchParams({ class: current, mode: modeEl.value });
+      history.replaceState(null, "", `?${next.toString()}`);
+    }
+
+    function render() {
+      syncUrl();
+      [...btnWrap.children].forEach(b => b.classList.toggle("active", b.dataset.key === current));
+      const entry = DATA[current];
+      const econ = modeEl.value === "econ";
+      const chart = document.getElementById("chart");
+      chart.innerHTML = Object.entries(entry.slots).map(([slot, items]) => {
+        const shown = econ && slot === "Flask" ? ["Optional on farm — keep elixirs + food"] : items;
+        return `<section class="card"><h2>${slot}</h2><ul>${shown.map(i => `<li>${i}</li>`).join("")}</ul></section>`;
+      }).join("");
+      document.getElementById("note").textContent = entry.note;
+    }
+
+    modeEl.onchange = render;
+    document.getElementById("copyLink").onclick = async () => {
+      await navigator.clipboard.writeText(location.href);
+      document.getElementById("status").textContent = "Link copied";
+      setTimeout(() => { document.getElementById("status").textContent = ""; }, 1800);
+    };
+
+    render();
+  </script>
+</body>
+</html>
