@@ -7,7 +7,9 @@ Repo: https://github.com/gn4rwhals/wow-raid-consumes (public)
 README: [README.md](README.md)
 
 ## Layout
-- `index.html`: the whole site. Inline CSS and JS, no build step, no dependencies.
+- `index.html`: the whole site. Inline CSS and JS, no build step. Only external dependency is Google Fonts (Cinzel + EB Garamond).
+- `assets/`: CC0 textures (`wood.jpg` page background, `parchment.jpg` cards, tinted via `background-blend-mode: multiply`). Credits in README.
+- Theme: original fantasy tavern look (dark wood board, parchment notices, brass/ember accents). Colors are `:root` tokens. Do not use Blizzard art, logos or fonts.
 - `.nojekyll`: serve files as-is (no Jekyll).
 - `.github/workflows/html-check.yml`: runs `npx htmlhint index.html` on push/PR to `main`.
 
