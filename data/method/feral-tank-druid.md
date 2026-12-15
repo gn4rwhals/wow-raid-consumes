@@ -1,7 +1,7 @@
 # Feral Tank Druid
 
 Source: https://www.method.gg/wow-forever/class-guides/feral-tank-druid/enchants-and-consumables
-Method last updated: 1st Dec, 2026
+Method last updated: 11th Dec, 2026
 
 | Item | Wowhead |
 |---|---|
@@ -10,6 +10,7 @@ Method last updated: 1st Dec, 2026
 | Elixir of the Phalanx | [250329](https://www.wowhead.com/forever/item=250329/elixir-of-the-phalanx) |
 | Major Healthstone | [9421](https://www.wowhead.com/forever/item=9421/major-healthstone) |
 | Elixir of the Mongoose | [13452](https://www.wowhead.com/forever/item=13452/elixir-of-the-mongoose) |
+| Elixir of Cunning | [250328](https://www.wowhead.com/forever/item=250328/elixir-of-cunning) |
 | Lung Juice Cocktail | [8411](https://www.wowhead.com/forever/item=8411/lung-juice-cocktail) |
 | Savory Turtle Stew | [250068](https://www.wowhead.com/forever/item=250068/savory-turtle-stew) |
 | Rumsey Rum Black Label | [21151](https://www.wowhead.com/forever/item=21151/rumsey-rum-black-label) |
